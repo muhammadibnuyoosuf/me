@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad KK — QA Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0c0e;
+    --bg2: #111215;
+    --bg3: #16181c;
+    --card: #1a1d22;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #00e5a0;
+    --accent2: #00b87a;
+    --accent-dim: rgba(0,229,160,0.08);
+    --accent-dim2: rgba(0,229,160,0.15);
+    --text: #f0f1f3;
+    --text2: #8b8f9a;
+    --text3: #5a5e6b;
+    --yellow: #f5c542;
+    --blue: #4fa3e0;
+    --coral: #ff6b6b;
+    --purple: #a78bfa;
+    --sans: 'Syne', sans-serif;
+    --serif: 'DM Serif Display', serif;
+    --mono: 'DM Mono', monospace;
+    --r: 12px;
+    --r2: 20px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(11,12,14,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent-dim); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(79,163,224,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text2);
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO RIGHT — TERMINAL CARD */
+  .hero-visual {
+    position: relative;
+  }
+
+  .terminal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  .terminal-bar {
+    background: var(--bg3);
+    padding: 0.85rem 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .terminal-title {
+    margin-left: 0.5rem;
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  .terminal-body { padding: 1.5rem; line-height: 2; }
+
+  .t-prompt { color: var(--accent); }
+  .t-cmd { color: var(--text2); }
+  .t-key { color: var(--yellow); }
+  .t-val { color: var(--blue); }
+  .t-str { color: #b5d69a; }
+  .t-num { color: var(--coral); }
+  .t-comment { color: var(--text3); }
+  .t-line { display: block; }
+
+  /* STATS STRIP */
+  .stats-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .skill-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-icon {
+    width: 44px; height: 44px;
+    background: var(--accent-dim);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    letter-spacing: 0.04em;
+  }
+
+  .tag-accent {
+    background: var(--accent-dim);
+    border-color: rgba(0,229,160,0.3);
+    color: var(--accent);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    margin-top: 3rem;
+    display: grid;
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-start: start;
+    transition: border-color 0.2s;
+  }
+
+  .project-card:hover { border-color: var(--border2); }
+
+  .project-header {
+    display: flex; align-items: flex-start; gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 4px;
+    padding: 4px 10px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .project-client {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .project-desc {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-highlights {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-highlights li {
+    font-size: 14px;
+    color: var(--text2);
+    padding: 0.35rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .project-highlights li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .project-stack {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    min-width: 180px;
+  }
+
+  .meta-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  .badge-role {
+    background: rgba(167,139,250,0.1);
+    border: 1px solid rgba(167,139,250,0.25);
+    color: var(--purple);
+  }
+
+  .badge-domain {
+    background: rgba(79,163,224,0.1);
+    border: 1px solid rgba(79,163,224,0.25);
+    color: var(--blue);
+  }
+
+  .badge-result {
+    background: var(--accent-dim);
+    border: 1px solid rgba(0,229,160,0.25);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* TESTING EXPERTISE */
+  #expertise { background: var(--bg2); }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .expertise-item {
+    background: var(--bg2);
+    padding: 2rem 1.75rem;
+    transition: background 0.2s;
+  }
+
+  .expertise-item:hover { background: var(--card); }
+
+  .exp-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .exp-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .exp-desc {
+    font-size: 13px;
+    color: var(--text3);
+    line-height: 1.7;
+  }
+
+  /* BANKING DOMAIN */
+  .domain-section {
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .domain-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: -200px;
+    width: 500px; height: 500px;
+    transform: translateY(-50%);
+    background: radial-gradient(circle, rgba(0,229,160,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .domain-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .domain-schemes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .scheme-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 1rem 1.25rem;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .scheme-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .scheme-pill span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .domain-list {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .domain-list li {
+    font-size: 15px;
+    color: var(--text2);
+    padding: 0.6rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.6;
+  }
+
+  .domain-list li:last-child { border-bottom: none; }
+
+  .domain-list li::before {
+    content: '✓';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 12px;
+    top: 0.65rem;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg2);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 15px;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    transition: all 0.2s;
+  }
+
+  .contact-item:hover { border-color: var(--accent); color: var(--accent); }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--accent-dim);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  input, textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 0.85rem 1.25rem;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--text3); }
+  input:focus, textarea:focus { border-color: var(--accent); }
+
+  textarea { resize: vertical; min-height: 130px; }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+    .hero::before, .hero::after { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .stats-strip { grid-template-columns: repeat(2,1fr); padding: 3rem 1.5rem; }
+    .contact-inner, .domain-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-meta { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Muhammad.KK</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#domain">Domain</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:muhammadibnuyoosuf@email.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">QA Engineer · Banking Domain · UAE</div>
+    <h1 class="hero-title">
+      Breaking<br>
+      software <em>so you</em><br>
+      don't have to.
+    </h1>
+    <p class="hero-desc">
+      4+ years ensuring zero-defect banking systems. Specialist in Government Savings Schemes (NSMIS, NSC), API & automation testing, and building rock-solid QA frameworks.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-ghost">Let's Talk</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="terminal-title">qa_profile.json</span>
+      </div>
+      <div class="terminal-body">
+        <span class="t-line"><span class="t-comment">// Muhammad KK — Senior QA Engineer</span></span>
+        <span class="t-line">{</span>
+        <span class="t-line">&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Muhammad KK"</span>,</span>
+        <span class="t-line">&nbsp;&nbsp;<span class="t-key">"experience"</span>: <span class="t-num">4</span>,</span>
+        <span class="t-line">&nbsp;&nbsp;<span class="t-key">"domain"</span>: <span class="t-str">"Banking &amp; Gov. Finance"</span>,</span>
+        <span class="t-line">&nbsp;&nbsp;<span class="t-key">"testing"</span>: [</span>
+        <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Manual"</span>, <span class="t-str">"API"</span>, <span class="t-str">"Automation"</span></span>
+        <span class="t-line">&nbsp;&nbsp;],</span>
+        <span class="t-line">&nbsp;&nbsp;<span class="t-key">"automation"</span>: {</span>
+        <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">"language"</span>: <span class="t-str">"Python"</span>,</span>
+        <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">"framework"</span>: <span class="t-str">"Selenium + Pytest"</span>,</span>
+        <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">"pattern"</span>: <span class="t-str">"Page Object Model"</span></span>
+        <span class="t-line">&nbsp;&nbsp;},</span>
+        <span class="t-line">&nbsp;&nbsp;<span class="t-key">"api_tools"</span>: <span class="t-str">"Postman"</span>,</span>
+        <span class="t-line">&nbsp;&nbsp;<span class="t-key">"ci_cd"</span>: [<span class="t-str">"Jenkins"</span>, <span class="t-str">"Azure DevOps"</span>],</span>
+        <span class="t-line">&nbsp;&nbsp;<span class="t-key">"available"</span>: <span class="t-val">true</span></span>
+        <span class="t-line">}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="reveal">
+    <div class="stat-num">4+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="reveal">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Banking Clients</div>
+  </div>
+  <div class="reveal">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">SRS Documents</div>
+  </div>
+  <div class="reveal">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Release Quality</div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I bring</div>
+  <h2 class="section-title reveal">Skills &<br>Tools</h2>
+  <p class="section-sub reveal">A full-spectrum QA toolkit — from exploratory manual testing to CI/CD-integrated automation frameworks.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🧪</div>
+      <div class="skill-name">Testing Types</div>
+      <div class="skill-tags">
+        <span class="tag tag-accent">Manual</span>
+        <span class="tag tag-accent">API Testing</span>
+        <span class="tag">Functional</span>
+        <span class="tag">Regression</span>
+        <span class="tag">Smoke</span>
+        <span class="tag">UAT</span>
+        <span class="tag">Exploratory</span>
+        <span class="tag">Integration</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Automation</div>
+      <div class="skill-tags">
+        <span class="tag tag-accent">Selenium WebDriver</span>
+        <span class="tag tag-accent">Python</span>
+        <span class="tag tag-accent">Pytest</span>
+        <span class="tag">Page Object Model</span>
+        <span class="tag">Keyword-Driven</span>
+        <span class="tag">Jenkins</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔌</div>
+      <div class="skill-name">API & Backend</div>
+      <div class="skill-tags">
+        <span class="tag tag-accent">Postman</span>
+        <span class="tag tag-accent">REST API</span>
+        <span class="tag tag-accent">SQL</span>
+        <span class="tag">JSON Validation</span>
+        <span class="tag">Backend Verification</span>
+        <span class="tag">Data Validation</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-name">Tools & Process</div>
+      <div class="skill-tags">
+        <span class="tag tag-accent">JIRA</span>
+        <span class="tag tag-accent">Azure DevOps</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Agile / Scrum</span>
+        <span class="tag">Linux</span>
+        <span class="tag">VDI</span>
+        <span class="tag">Git / SVN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've built</div>
+  <h2 class="section-title reveal">Project<br>Experience</h2>
+  <p class="section-sub reveal">End-to-end QA delivery across regulated banking and enterprise tech environments.</p>
+
+  <div class="projects-grid">
+    <!-- PROJECT 1 -->
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <div class="project-num">01</div>
+          <div>
+            <div class="project-client">HDFC Bank Ltd, India</div>
+            <h3 class="project-name">RBI Bond Portal — QA Automation</h3>
+          </div>
+        </div>
+        <p class="project-desc">
+          Ensured quality and regulatory compliance of a customer-facing banking application enabling investors to purchase and manage Government of India RBI Bonds digitally. Led automation development and manual testing across all critical workflows.
+        </p>
+        <ul class="project-highlights">
+          <li>Designed POM-based Selenium + Python automation framework for end-to-end workflows including bond subscription, interest calculation, and transaction processing</li>
+          <li>Automated customer onboarding, multi-user workflow validation, and role-based access control scenarios</li>
+          <li>Integrated automated suites with Jenkins for scheduled CI execution across Windows, Linux, and VDI environments</li>
+          <li>Performed backend data validation with SQL and defect lifecycle management via JIRA</li>
+          <li>Reduced manual regression effort significantly — contributing to stable, defect-free release cycles</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">Selenium</span>
+          <span class="tag">Pytest</span>
+          <span class="tag">Jenkins</span>
+          <span class="tag">Docker</span>
+          <span class="tag">JIRA</span>
+          <span class="tag">Linux</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <span class="meta-badge badge-role">QA Automation</span>
+        <span class="meta-badge badge-domain">Banking</span>
+        <span class="meta-badge badge-result">Zero-Defect Releases</span>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <div class="project-num">02</div>
+          <div>
+            <div class="project-client">HP (Hewlett Packard)</div>
+            <h3 class="project-name">HP Smart App — EQTR Automation</h3>
+          </div>
+        </div>
+        <p class="project-desc">
+          Automated End-to-End Ecosystem Quality Transformation (EQTR) scenarios for the HP Smart desktop application — enabling users to discover, configure, and manage HP printers via cloud-connected workflows. Integrated into Azure DevOps CI pipelines.
+        </p>
+        <ul class="project-highlights">
+          <li>Developed and maintained automation scripts using Python + Selenium with a Keyword-Driven Framework architecture</li>
+          <li>Covered device discovery, printer onboarding, wireless setup, print/scan workflows, and mobile fax configuration</li>
+          <li>Executed automated test suites through Azure DevOps pipelines across multiple VDI environments</li>
+          <li>Validated with multiple HP printer models — ensuring broad device compatibility</li>
+          <li>Participated in code review, sprint cycles, and client-facing quality metric reporting</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">Selenium</span>
+          <span class="tag">Azure DevOps</span>
+          <span class="tag">Keyword-Driven</span>
+          <span class="tag">VDI</span>
+          <span class="tag">Windows 10</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <span class="meta-badge badge-role">QA Automation</span>
+        <span class="meta-badge badge-domain">Enterprise Tech</span>
+        <span class="meta-badge badge-result">Pipeline Integrated</span>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 — SRS-based -->
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <div class="project-num">03</div>
+          <div>
+            <div class="project-client">Banking Domain — GBS Platform</div>
+            <h3 class="project-name">NSMIS &amp; NSC Scheme Testing</h3>
+          </div>
+        </div>
+        <p class="project-desc">
+          Deep QA involvement in National Savings (Monthly Income Account) Scheme and National Savings Certificates (VIII-Issue) — India's government-mandated small savings instruments implemented in the GBS Government Business Suite.
+        </p>
+        <ul class="project-highlights">
+          <li>Validated complex business logic: interest matrix generation, TDS calculation, BOD/EOD processes, and account lifecycle (open → mature → close)</li>
+          <li>Tested DC-level parameterization, Admin-level BOD/EOD, and GU-level transactions across collecting branch and link cell hierarchy</li>
+          <li>API-tested account opening, transfer-in/out, premature closure with penalty calculation, and centralized interest payment workflows</li>
+          <li>Verified nomination management (minor nominees, guardian details, share percentages) and joint-account scenarios (2 and 3 holders)</li>
+          <li>Regression-tested 10+ SRS document versions, tracking evolving requirements across V1–V4 iterations</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Manual Testing</span>
+          <span class="tag">API Testing</span>
+          <span class="tag">Postman</span>
+          <span class="tag">SQL</span>
+          <span class="tag">SRS Analysis</span>
+          <span class="tag">GBS / Finacle</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <span class="meta-badge badge-role">QA Lead</span>
+        <span class="meta-badge badge-domain">Gov. Savings</span>
+        <span class="meta-badge badge-result">Multi-Version SRS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-label">How I test</div>
+  <h2 class="section-title reveal">Testing<br>Expertise</h2>
+  <p class="section-sub reveal">Structured, methodical, and thorough — across every phase of the SDLC.</p>
+
+  <div class="expertise-grid reveal">
+    <div class="expertise-item">
+      <div class="exp-num">01</div>
+      <div class="exp-title">Requirements Analysis</div>
+      <div class="exp-desc">Deep SRS reading and test case derivation. Identifying edge cases before a single line of code is written.</div>
+    </div>
+    <div class="expertise-item">
+      <div class="exp-num">02</div>
+      <div class="exp-title">Test Case Design</div>
+      <div class="exp-desc">Boundary value analysis, equivalence partitioning, and decision table techniques for maximum coverage.</div>
+    </div>
+    <div class="expertise-item">
+      <div class="exp-num">03</div>
+      <div class="exp-title">API Testing</div>
+      <div class="exp-desc">End-to-end REST API validation using Postman — request chaining, schema validation, auth flows.</div>
+    </div>
+    <div class="expertise-item">
+      <div class="exp-num">04</div>
+      <div class="exp-title">Automation Engineering</div>
+      <div class="exp-desc">POM-based Selenium frameworks with Pytest. CI/CD integration via Jenkins and Azure DevOps.</div>
+    </div>
+    <div class="expertise-item">
+      <div class="exp-num">05</div>
+      <div class="exp-title">Database Validation</div>
+      <div class="exp-desc">SQL-based backend verification — data integrity checks, transaction reconciliation, audit trail validation.</div>
+    </div>
+    <div class="expertise-item">
+      <div class="exp-num">06</div>
+      <div class="exp-title">Defect Management</div>
+      <div class="exp-desc">Clear, reproducible bug reports. Full defect lifecycle in JIRA — from discovery through root cause and closure.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BANKING DOMAIN -->
+<section id="domain" class="domain-section">
+  <div class="domain-inner">
+    <div>
+      <div class="section-label">Domain depth</div>
+      <h2 class="section-title reveal">Banking &<br>Gov. Finance</h2>
+      <p class="section-sub reveal" style="margin-bottom: 0;">
+        Hands-on QA experience in regulated government savings schemes — understanding the business logic that matters most.
+      </p>
+      <ul class="domain-list reveal">
+        <li>Account lifecycle: opening, transfer-in, transfer-out, premature &amp; maturity closure</li>
+        <li>Interest calculation: simple interest matrix, TDS deduction, post-maturity rates</li>
+        <li>BOD / EOD processes, transaction reconciliation with CBS (Finacle)</li>
+        <li>Nomination management: minor nominees, joint accounts, legal heirs</li>
+        <li>Multi-level hierarchy: Data Center → Link Cell → Collecting Branch</li>
+        <li>Regulatory compliance testing for GoI notified savings schemes</li>
+        <li>NEFT / DD / Cash / Clearing transaction mode validation</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-label" style="margin-bottom: 1.5rem;">Schemes tested</div>
+      <div class="domain-schemes reveal">
+        <div class="scheme-pill">
+          NSMIS
+          <span>Monthly Income Scheme</span>
+        </div>
+        <div class="scheme-pill">
+          NSC VIII
+          <span>Savings Certificates</span>
+        </div>
+        <div class="scheme-pill">
+          RBI Bonds
+          <span>Gov. of India Bonds</span>
+        </div>
+        <div class="scheme-pill">
+          GBS
+          <span>Gov. Business Suite</span>
+        </div>
+        <div class="scheme-pill">
+          Finacle
+          <span>Core Banking System</span>
+        </div>
+        <div class="scheme-pill">
+          BOD / EOD
+          <span>Admin Processes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">Get in touch</div>
+      <h2 class="section-title reveal">Open to<br>opportunities</h2>
+      <p class="section-sub reveal">
+        Available for QA roles in UAE. Bringing deep banking domain knowledge, automation skills, and a track record of zero-defect releases.
+      </p>
+
+      <div class="contact-info reveal">
+        <a href="mailto:muhammadkk@email.com" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          muhammadkk@email.com
+        </a>
+        <a href="https://linkedin.com/in/muhammadkk" target="_blank" class="contact-item">
+          <div class="contact-icon">💼</div>
+          linkedin.com/in/muhammadkk
+        </a>
+        <div class="contact-item" style="cursor: default;">
+          <div class="contact-icon">📍</div>
+          Dubai, UAE · Open to Relocation
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <input type="text" placeholder="Your name" />
+          <input type="email" placeholder="Email address" />
+        </div>
+        <input type="text" placeholder="Company / Role" />
+        <textarea placeholder="Tell me about the opportunity…"></textarea>
+        <button class="btn-primary" style="align-self: flex-start;" onclick="alert('Thanks! I\'ll be in touch soon.')">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Muhammad KK · QA Engineer</div>
+  <ul class="footer-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="mailto:muhammadibnuyoosuf@email.com">Email</a></li>
+  </ul>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
